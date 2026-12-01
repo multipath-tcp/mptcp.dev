@@ -250,6 +250,8 @@ workarounds: </summary>
     [Socket]
     SocketProtocol=mptcp
     ```
+    Note: systemd 263 and newer use `mptcp-auto` by default to enable MPTCP for
+    `AF_INET(6)` sockets.
   - If an older systemd version is used -- or if it is not in charge of the SSH
     socket -- first, disable the SSH socket if used:
     ```
@@ -267,6 +269,8 @@ workarounds: </summary>
     `mptcpize run`, or set `LD_PRELOAD` to the full path of
     `libmptcpwrap.so.0.0.1`.
 - On the client side:
+  - With systemd 263 or newer, simply use
+    [`ssh mptcp/<hostname>`](https://mastodon.social/@pid_eins/117705001354995916).
   - Prefix the SSH command line (or `scp`, `rsync`, `git`, etc.) with
     `mptcpize run`, e.g.
     ```
