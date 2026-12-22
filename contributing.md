@@ -122,7 +122,8 @@ more details.
 
 * Designate your patch for a specific tree - `[PATCH mptcp-net]` or `[PATCH mptcp-next]`,
   see the [Patch prefixes](https://github.com/multipath-tcp/mptcp_net-next/wiki/Patch-prefixes)
-  page for more details.
+  page for more details, and **DON'T** cc the Netdev mailing list and net
+  maintainers, **ONLY** the MPTCP mailing list.
 * For fixes, the `Fixes:` tag is required, regardless of the tree.
 * Don't post large series (> 15 patches), break them up.
 * Don't repost your patches within one 24h period.
@@ -132,3 +133,5 @@ more details.
   e.g. `./scripts/checkpatch.pl -g HEAD`
 * Use [`shellcheck`](https://www.shellcheck.net) for the Shell scripts.
 * Keep the same style as the surrounding code.
+* Prefer adding reproducers using [Packetdrill](https://github.com/multipath-tcp/packetdrill),
+  and avoid large and long new selftests.
